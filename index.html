@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>body{margin:0}img{max-width:100%}</style>
+<style>body{margin:0}img{max-width:100%}
+</style>
 <title>Nikunj Kapadiya, Android developer</title>
 <meta name="claude:search" content="Animated portfolio website of Nikunj Kapadiya, Android developer in Ahmedabad. Photo, skills, app download figures, Play Store projects in sports and lifestyle, experience and contact.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -165,10 +166,6 @@ ol li:nth-child(2) b{animation-delay:1.5s}ol li:nth-child(3) b{animation-delay:3
 <p class="mono">50K+ downloads</p><p>Official app of the French national basketball league.</p>
 <details><summary>Full details</summary><h4>What the app offers</h4><ul><li>Live scores and stats</li><li>Standings and season leaders</li><li>News, transfers and highlights</li><li>Event ticketing</li></ul><h4>Key areas</h4><ul><li>Live game coverage</li><li>News and transfers</li><li>Ticketing</li></ul></details>
 <p class="tags mono">Live data · Sports · Ticketing</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.lnb.public_app" target="_blank" rel="noopener"><span>Google Play →</span></a></article></div><div class="ctl"><button class="btn" type="button" data-s="-1" aria-label="Previous project"><span>←</span></button><button class="btn" type="button" data-s="1" aria-label="Next project"><span>→</span></button></div></div></section>
-<section id="chat"><div class="in-w"><h2 class="rv">Group chat demo</h2><p>A sample of a WhatsApp-style chat. Create a group and send a message. It runs only in your browser and nothing is sent to anyone.</p>
-<div class="chat rv"><form id="gf"><input id="gn" maxlength="30" placeholder="New group name" aria-label="New group name"><button class="btn" type="submit"><span>Create group</span></button></form>
-<div class="groups" id="gs"></div><div class="msgs" id="ms" aria-live="polite"></div>
-<form id="mf"><input id="mi" maxlength="200" placeholder="Type a message" aria-label="Message"><button class="btn" type="submit"><span>Send</span></button></form></div></div></section>
 <section id="about"><div class="in-w"><h2 class="rv">Experience and study</h2><div class="two">
 <div class="box rv"><p class="mono">Jan 2023 - Present</p><h3>Android Developer</h3><p>Yellow Panther Pvt Technology, Ahmedabad</p></div>
 <div class="box rv"><p class="mono">Jul 2022 - Dec 2022</p><h3>Android Intern</h3><p>Yellow Panther Pvt Technology, Ahmedabad</p></div>
@@ -201,15 +198,6 @@ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const el=documen
 const fail=()=>{const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);s.textContent='Selected'};
 try{navigator.clipboard.writeText(el.textContent).then(()=>s.textContent='Copied ✓',fail)}catch(e){fail()}});
 
-const G={'Tournament team':[['Coach','Practice starts at 10 AM.'],['Player','On my way.']],'Travel desk':[['Desk','Your pickup is confirmed.']]};
-let cur='Tournament team';const gs=document.getElementById('gs'),ms=document.getElementById('ms');
-function draw(){gs.textContent='';for(const g in G){const b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed',g===cur);b.onclick=()=>{cur=g;draw()};gs.append(b)}
-ms.textContent='';for(const [who,text] of G[cur]){const p=document.createElement('p'),s=document.createElement('small');if(who==='You')p.className='mine';s.textContent=who;p.append(s,text);ms.append(p)}ms.scrollTop=ms.scrollHeight}
-document.getElementById('gf').onsubmit=e=>{e.preventDefault();const i=document.getElementById('gn'),n=i.value.trim();if(!n)return;if(!Object.hasOwn(G,n))G[n]=[['Demo','Group "'+n+'" created.']];cur=n;i.value='';draw()};
-document.getElementById('mf').onsubmit=e=>{e.preventDefault();const i=document.getElementById('mi'),t=i.value.trim();if(!t)return;const g=cur;G[g].push(['You',t]);i.value='';draw();
-const typing=document.createElement('p');typing.textContent='typing…';ms.append(typing);ms.scrollTop=ms.scrollHeight;
-setTimeout(()=>{G[g].push(['Demo reply','Got it 👍']);draw()},1200)};
-draw();
 
 if(!calm){let hold=0,seen=false;const wait=()=>hold=Date.now()+8000;
 ['pointerdown','touchstart','wheel','keydown','focusin','click'].forEach(n=>tr.closest('.in-w').addEventListener(n,wait,{passive:true}));
