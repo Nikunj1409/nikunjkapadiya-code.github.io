@@ -4,6 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}
+
+/* Refined attraction animations: monochrome only */
+.stage h1 span{will-change:transform,opacity;animation:heroTextIn 1s cubic-bezier(.2,.75,.2,1) both}
+.stage h1 span+span{animation-delay:.18s}
+@keyframes heroTextIn{0%{opacity:0;transform:translate3d(0,55px,0);filter:blur(8px)}100%{opacity:1;transform:none;filter:blur(0)}}
+.pic{isolation:isolate;perspective:900px}
+.pic::before{content:"";position:absolute;inset:-12px -12px 28px 18px;border:1px solid #777;border-radius:190px 190px 22px 22px;z-index:-1;animation:photoFrame 7s ease-in-out infinite}
+.pic img{transform-origin:center;will-change:transform;animation:photoEnter 1.15s .25s cubic-bezier(.2,.75,.2,1) both,photoFloat 6s 1.5s ease-in-out infinite}
+@keyframes photoEnter{from{opacity:0;transform:translateY(35px) scale(.94);filter:grayscale(1) blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:grayscale(0) blur(0)}}
+@keyframes photoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(.6deg)}}
+@keyframes photoFrame{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(5px,-7px) rotate(1.2deg)}}
+.badge{animation:badgeFloat 4s ease-in-out infinite;box-shadow:0 8px 22px #0005}
+@keyframes badgeFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-13px) rotate(8deg)}}
+.rv{opacity:0;transform:translateY(28px);filter:blur(3px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.2,1),filter .75s ease}
+.rv.go{opacity:1;transform:none;filter:blur(0)}
+.row.rv,.stat.rv,.box.rv{transition-delay:var(--reveal-delay,0ms)}
+.work{transform:translateY(0);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.work:hover{transform:translateY(-12px) scale(1.015)}
+.work h3{transition:letter-spacing .3s ease}.work:hover h3{letter-spacing:.025em}
+.links a,.btn{transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+@media(prefers-reduced-motion:reduce){.pic img,.pic::before,.badge,.stage h1 span{animation:none!important}.rv{opacity:1;transform:none;filter:none;transition:none}}
 </style>
 <title>Nikunj Kapadiya, Android developer</title>
 <meta name="claude:search" content="Animated portfolio website of Nikunj Kapadiya, Android developer in Ahmedabad. Photo, skills, app download figures, Play Store projects in sports and lifestyle, experience and contact.">
@@ -142,6 +163,128 @@ ol li:nth-child(2) b{animation-delay:1.5s}ol li:nth-child(3) b{animation-delay:3
 #chat h2{align-self:start;margin-bottom:16px}
 .say div{line-height:1.15}
 .hero>.mono{margin-bottom:16px}
+
+
+/* Final monochrome palette: white, grey and black only. */
+:root{
+  --paper:#ffffff;
+  --ink:#111111;
+  --blue:#111111;
+  --mint:#d9d9d9;
+  --peach:#b8b8b8;
+  --lilac:#eeeeee;
+  --white:#ffffff;
+  --on:#111111;
+  --line:#b8b8b8;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink)}
+.ticker{background:#111111;color:#ffffff}
+.top{background:#ffffff;border-color:#111111}
+body::before{background:#ffffff}
+.links a{color:#111111}
+.links a:hover,.links a.on{background:#d9d9d9;border-color:#111111;color:#111111}
+#prog{background:#777777}
+.btn,.btn.main{background:#ffffff;color:#111111;border:2px solid #111111}
+.btn::before,.btn.main::before{background:#d9d9d9}
+.btn.main{background:#111111;color:#ffffff;border-color:#111111}
+.btn:hover,.btn.main:hover,.c4 .btn:hover{color:#111111;border-color:#111111;box-shadow:0 8px 20px #00000022}
+.btn::after{background:linear-gradient(100deg,transparent,#ffffff99,transparent)}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline-color:#777777}
+.stage h1 span+span{color:#777777;-webkit-text-stroke:0}
+.pic img{border-color:#ffffff;box-shadow:12px 12px 0 #d9d9d9}
+.badge{background:#d9d9d9;color:#111111;border-color:#111111}
+.dark,.nums{background:#111111;color:#ffffff}
+.say em{--c:#b8b8b8!important;color:#111111}
+.row{border-color:#b8b8b8}
+.row:hover{background:#eeeeee}
+.num{color:#777777;opacity:1}
+.chips li,.box,.stat strong{background:#ffffff;color:#111111;border-color:#777777}
+.nums{background:#eeeeee;color:#111111}
+.stat{border-color:#b8b8b8}
+.stat strong{color:#111111}
+.work,.c1,.c2,.c3,.c4{background:#ffffff;color:#111111;border:1px solid #b8b8b8;border-top:5px solid #777777}
+.work:hover{border-color:#111111;box-shadow:0 14px 30px #00000022}
+.work h3{color:#111111}
+.c4{background:#111111;color:#ffffff}
+.tags{border-color:currentColor}
+ol b{border-color:#111111}
+@keyframes light{0%,22%{background:#d9d9d9;color:#111111;transform:scale(1.12)}28%,100%{background:transparent;color:inherit;transform:none}}
+.hello{color:#111111}
+.chat{background:#ffffff;border-color:#b8b8b8}
+.chat input,.msgs{background:#eeeeee;color:#111111;border-color:#b8b8b8}
+.groups button{background:#ffffff;color:#111111;border-color:#777777}
+.groups button[aria-pressed="true"]{background:#d9d9d9;color:#111111}
+.msgs p{background:#d9d9d9;color:#111111}
+.msgs p.mine{background:#111111;color:#ffffff}
+/* Black-background theme: preserve the existing layout and interactions */
+:root,html,body{background:#111111!important;color:#ffffff!important}
+body,main,main>section,section:not(.dark),header,nav{background-color:#111111!important;color:#ffffff!important}
+header,nav{background:#111111!important}
+.in-w,.hero,.hero-inner{color:#ffffff}
+.box,.work,.stat,.chat,.groups button,.chips li{background:#222222!important;color:#ffffff!important;border-color:#777777!important}
+.dark,.c4,.msgs p.mine{background:#000000!important;color:#ffffff!important}
+.dark *, .c4 *, .box *, .work *, .stat *, .chat *{color:inherit}
+input,textarea,.chat input,.msgs{background:#222222!important;color:#ffffff!important;border-color:#777777!important}
+.links a,.btn{background:#222222;color:#ffffff;border-color:#777777}
+.links a:hover,.links a.on,.groups button[aria-pressed="true"]{background:#777777!important;color:#ffffff!important}
+</style>
+
+<style id="final-monochrome-contrast-and-motion">
+/* Final monochrome contrast pass: black, white and grey only */
+:root{--paper:#080808;--ink:#f5f5f5;--blue:#bdbdbd;--mint:#d9d9d9;--peach:#a8a8a8;--lilac:#292929;--white:#fff;color-scheme:dark}
+html,body{background:#080808!important;color:#f2f2f2!important}
+body::before,.top{background:#080808!important;color:#f5f5f5!important}
+.ticker{background:#202020!important;color:#fff!important}
+.links a{color:#f5f5f5!important}
+.links a:hover,.links a.on{background:#dedede!important;color:#080808!important;border-color:#fff!important}
+.btn{background:#dedede!important;color:#080808!important;border-color:#f5f5f5!important}
+.btn.main{background:#f5f5f5!important;color:#080808!important}
+.btn::before{background:#999!important}
+.btn:hover,.btn.main:hover{color:#080808!important}
+.stage h1 span+span{-webkit-text-stroke:1.5px #f5f5f5!important;color:#a8a8a8!important}
+.pic img{border-color:#e8e8e8!important;box-shadow:12px 12px 0 #333!important}
+.pic::before{border-color:#aaa!important}
+.badge{background:#d6d6d6!important;color:#080808!important;border-color:#fff!important}
+.dark{background:#151515!important;color:#f5f5f5!important}
+.say em{color:#080808!important}
+.row{border-bottom-color:#666!important}
+.row:hover{background:#303030!important;color:#fff!important}
+.chips li{background:#252525!important;color:#f5f5f5!important;border-color:#aaa!important}
+.nums{background:#171717!important;color:#f5f5f5!important}
+.stat{border-bottom-color:#555!important}
+.stat strong{background:#dedede!important;color:#080808!important;border-color:#f5f5f5!important}
+.work,.box{background:#171717!important;color:#f2f2f2!important;border-color:#777!important}
+.work h3,.box h3{color:#fff!important}
+.work .tags{color:#c8c8c8!important}
+footer .hello{color:#fff!important}
+.c{color:#e5e5e5!important}
+/* Slow, consistent left-to-right settling motion */
+.rv{opacity:0;transform:translate3d(-64px,0,0)!important;filter:blur(2px);transition:opacity 1.25s ease,transform 1.25s cubic-bezier(.16,1,.3,1),filter 1.25s ease!important}
+.rv.go{opacity:1;transform:translate3d(0,0,0)!important;filter:blur(0)}
+.stage h1 span{animation:slowSlideIn 1.45s cubic-bezier(.16,1,.3,1) both!important}
+.stage h1 span+span{animation-delay:.22s!important}
+@keyframes slowSlideIn{from{opacity:0;transform:translate3d(-90px,0,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+.pic img{animation:photoSlideSettle 1.7s .25s cubic-bezier(.16,1,.3,1) both,photoFloat 7s 2.1s ease-in-out infinite!important}
+@keyframes photoSlideSettle{from{opacity:0;transform:translate3d(-75px,12px,0) scale(.96);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.rv,.stage h1 span,.pic img{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
+</style>
+
+<style id="apps-section-redesign">
+/* Refined Apps I've Worked On section: clear hierarchy, balanced spacing, monochrome contrast */
+.nums{background:#080808!important;color:#f5f5f5!important;padding-block:clamp(52px,8vw,104px)!important}
+.nums .in-w{max-width:1180px}
+.nums h2{color:#fff!important;max-width:100%;line-height:.98;letter-spacing:-.045em;margin-bottom:12px}
+.nums .mono{color:#bdbdbd!important;letter-spacing:.075em}
+.nums .stat{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:24px 0!important;min-height:112px;border-bottom:1px solid #444!important;background:transparent!important;transition:padding .35s ease,border-color .35s ease,background .35s ease}
+.nums .stat:last-child{border-bottom:0!important}
+.nums .stat>span{color:#f2f2f2!important;font:600 clamp(1.05rem,2vw,1.35rem)/1.3 var(--body,inherit);letter-spacing:-.015em}
+.nums .stat strong{display:flex;align-items:baseline;justify-content:flex-end;gap:2px;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#e5e5e5!important;font:800 clamp(2.4rem,5.5vw,4.3rem)/.95 var(--head,inherit);letter-spacing:-.055em;text-align:right;white-space:nowrap}
+.nums .stat strong i{color:#fff!important;font-style:normal}
+.nums .stat:hover{padding-inline:14px!important;border-bottom-color:#aaa!important;background:#151515!important}
+.nums .stat:hover strong{color:#fff!important}
+@media(max-width:640px){.nums{padding-block:48px!important}.nums .stat{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:20px 0!important;min-height:88px}.nums .stat>span{font-size:1rem}.nums .stat strong{font-size:clamp(2rem,10vw,3rem)}}
+@media(prefers-reduced-motion:reduce){.nums .stat{transition:none!important}}
 </style>
 </head>
 <body>
@@ -205,6 +348,16 @@ new IntersectionObserver(l=>seen=l[0].isIntersecting,{threshold:.4}).observe(tr)
 setInterval(()=>{if(!seen||document.hidden||Date.now()<hold||tr.matches(':hover')||tr.querySelector('details[open]'))return;
 const end=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8;
 tr.scrollTo({left:end?0:tr.scrollLeft+tr.firstElementChild.offsetWidth+20,behavior:'smooth'})},3000)}
+
+// Stagger section reveals and add a gentle pointer-follow effect to the portrait.
+if(!calm){
+  document.querySelectorAll('.row.rv,.stat.rv,.box.rv').forEach((el,i)=>el.style.setProperty('--reveal-delay',(i%4)*90+'ms'));
+  const portrait=document.querySelector('.pic');
+  if(portrait && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    portrait.addEventListener('pointermove',e=>{const r=portrait.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;const img=portrait.querySelector('img');if(img)img.style.transform=`translate3d(${x*7}px,${y*7}px,0) rotateX(${-y*3}deg) rotateY(${x*3}deg)`});
+    portrait.addEventListener('pointerleave',()=>{const img=portrait.querySelector('img');if(img)img.style.transform=''});
+  }
+}
 </script>
 </body>
 </html>
